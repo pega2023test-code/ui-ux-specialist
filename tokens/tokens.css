@@ -1,0 +1,132 @@
+/* Semantic tokens. Re-theme by editing this file; components use only var(--*).
+   Force a theme with <html data-theme="light|dark">; otherwise the OS decides. */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces: in dark mode, higher = lighter */
+  --canvas: light-dark(#f7f8f8, #111314);
+  --surface: light-dark(#ffffff, #191c1d);
+  --surface-raised: light-dark(#ffffff, #222627);
+  --surface-sunken: light-dark(#eef0f0, #0c0e0f);
+
+  /* Hover and selection: laid over any surface, so it shows in both themes */
+  --tint: light-dark(#16191a12, #eceeee1a);
+
+  /* Text */
+  --text: light-dark(#16191a, #eceeee);
+  --text-muted: light-dark(#50585a, #a9b0b2);
+  --text-subtle: light-dark(#626b6d, #929a9c);
+
+  /* Lines: --border separates; --border-strong edges buttons that have a text label; --border-control outlines inputs */
+  --border: light-dark(#dfe3e3, #2d3233);
+  --border-control: light-dark(#7f888a, #747d7f);
+
+  --border-strong: light-dark(#c2c9ca, #464e50);
+
+  /* Primary action is ink, so brand color stays rare and meaningful */
+  --action: light-dark(#16191a, #eceeee);
+  --action-hover: light-dark(#323839, #ffffff);
+  --on-action: light-dark(#ffffff, #16191a);
+
+  /* Accent: links, selection, focus. Replace with the app's brand color. */
+  --accent: light-dark(#1d4fb8, #8fb1f5);
+  --accent-soft: light-dark(#e8eefa, #1c2a45);
+  --focus: var(--accent);
+
+  /* Status: always pair with an icon or text */
+  --danger: light-dark(#b0261e, #f49a92);
+  --danger-hover: light-dark(#8f1c15, #f8b5af);
+  --on-danger: light-dark(#ffffff, #16191a);
+  --danger-soft: light-dark(#fbeceb, #3a1c1a);
+  --warning: light-dark(#855000, #e8b566);
+  --warning-soft: light-dark(#fbf1df, #35270f);
+  --success: light-dark(#23683c, #86cc9c);
+  --success-soft: light-dark(#e8f4ec, #17301f);
+
+  /* Behind dialogs */
+  --scrim: light-dark(#16191a66, #000000a6);
+
+  /* Type */
+  --font-sans: ui-sans-serif, system-ui, sans-serif; /* choose per app */
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --text-xs: 0.75rem;    /* 12 */
+  --text-sm: 0.875rem;   /* 14 */
+  --text-md: 1rem;       /* 16 */
+  --text-lg: 1.25rem;    /* 20 */
+  --text-xl: 1.5rem;     /* 24 */
+  --text-2xl: 2rem;      /* 32 */
+  --text-display: clamp(2.5rem, 1.75rem + 3vw, 4rem); /* 40-64 */
+  --leading-tight: 1.15;
+  --leading-ui: 1.4;
+  --leading-body: 1.55;
+
+  /* Space: 4px base */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.25rem;  /* 20 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-10: 2.5rem;  /* 40 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+  --space-20: 5rem;    /* 80 */
+  --space-24: 6rem;    /* 96 */
+
+  /* Shape */
+  --radius-sm: 4px;   /* checkbox, tag */
+  --radius-md: 8px;   /* button, input */
+  --radius-lg: 12px;  /* panel, dialog */
+
+  /* Shadows are only for things that float: menus, dialogs, drags */
+  --shadow-float: 0 1px 2px light-dark(#16191a14, #0000004d),
+                  0 8px 24px light-dark(#16191a1f, #00000080);
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 1ms; --duration-base: 1ms; --duration-slow: 1ms; }
+}
+
+/* The OS asks for more contrast: text reaches 7:1 and every line becomes visible */
+@media (prefers-contrast: more) {
+  :root {
+    --tint: light-dark(#16191a24, #eceeee29);
+    --text-muted: light-dark(#2f3637, #dee3e3);
+    --text-subtle: light-dark(#3b4345, #cbd1d2);
+    --border: light-dark(#767f81, #7c8587);
+    --border-control: light-dark(#4c5456, #a9b0b2);
+    --border-strong: light-dark(#4c5456, #a9b0b2);
+    --accent: light-dark(#143a8c, #b3cbfa);
+    --danger: light-dark(#8f1c15, #f8b5af);
+    --danger-hover: light-dark(#701510, #fbd0cc);
+    --warning: light-dark(#633b00, #f2cf95);
+    --success: light-dark(#17492a, #aee0bd);
+  }
+}
+
+/* Windows high contrast: the browser replaces colors with the user's own and drops backgrounds.
+   Anything whose background carries meaning opts out with `forced-color-adjust-none`, and gets
+   the user's colors from here instead. */
+@media (forced-colors: active) {
+  :root {
+    --canvas: Canvas; --surface: Canvas; --surface-raised: Canvas; --surface-sunken: Canvas;
+    --text: CanvasText; --text-muted: CanvasText; --text-subtle: CanvasText;
+    --border: CanvasText; --border-control: CanvasText; --border-strong: CanvasText;
+    --action: CanvasText; --action-hover: CanvasText; --on-action: Canvas;
+    --accent: Highlight; --focus: Highlight;
+    --danger: CanvasText; --danger-hover: CanvasText; --on-danger: Canvas;
+    --warning: CanvasText; --success: CanvasText;
+    --accent-soft: Canvas; --danger-soft: Canvas; --warning-soft: Canvas; --success-soft: Canvas;
+  }
+}

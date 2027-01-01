@@ -1,0 +1,7 @@
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "../styles/theme.css";
+@source "../examples";
+@source "../gallery";
+
+/* The gallery's own typeface choice. Each app makes its own here. */
+:root { --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif; }

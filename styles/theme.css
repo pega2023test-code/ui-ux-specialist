@@ -1,0 +1,92 @@
+/* Connects tokens.css to Tailwind 4. Import this file once, at the app root.
+   Tailwind's default palette is removed on purpose: only semantic colors exist. */
+@import "tailwindcss";
+@import "../tokens/tokens.css";
+@source "../components";
+
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --shadow-*: initial;
+  --radius-*: initial;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-md: 1rem;
+  --text-md--line-height: 1.55;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.35;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.25;
+  --text-xl--letter-spacing: -0.015em;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 1.15;
+  --text-2xl--letter-spacing: -0.02em;
+  --text-display: 4rem;
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.03em;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-sunken: var(--surface-sunken);
+  --color-fg: var(--text);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-line-control: var(--border-control);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-on-danger: var(--on-danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-scrim: var(--scrim);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --shadow-float: var(--shadow-float);
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-standard);
+}
+
+/* Hover and selected fill. A layer on top, so it works on any background. */
+@utility tint {
+  background-image: linear-gradient(var(--tint), var(--tint));
+  /* High contrast mode drops the fill, so draw an edge instead. */
+  @media (forced-colors: active) { outline: 1px solid CanvasText; outline-offset: -1px; }
+}
+@utility duration-fast { transition-duration: var(--duration-fast); }
+@utility duration-base { transition-duration: var(--duration-base); }
+@utility duration-slow { transition-duration: var(--duration-slow); }
+@utility ease-enter { transition-timing-function: var(--ease-enter); }
+@utility ease-exit { transition-timing-function: var(--ease-exit); }
+
+@layer base {
+  html { background: var(--canvas); color: var(--text); font-family: var(--font-sans); -webkit-text-size-adjust: 100%; }
+  body { font-size: var(--text-sm); line-height: 1.45; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (prefers-contrast: more) { :focus-visible { outline-width: 3px; } }
+  ::placeholder { color: var(--text-subtle); opacity: 1; }
+  ::selection { background: var(--accent-soft); color: var(--text); }
+  button, [role="button"], summary { touch-action: manipulation; }
+}
+
+/* Outside the layers, so focus still shows on an item that `tint` has already outlined. */
+@media (forced-colors: active) { :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; } }
